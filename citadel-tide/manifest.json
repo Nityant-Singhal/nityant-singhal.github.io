@@ -1,0 +1,19 @@
+{
+  "name": "Citadel Tide",
+  "short_name": "Citadel Tide",
+  "description": "Sunlit 3D Island Tower Defense PWA — Built by Nityant Singhal",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0b344d",
+  "theme_color": "#0b344d",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

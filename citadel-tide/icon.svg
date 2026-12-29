@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b7fc4"/>
+      <stop offset="60%" stop-color="#6cc7f0"/>
+      <stop offset="100%" stop-color="#ffe6a8"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1eb6c9"/>
+      <stop offset="100%" stop-color="#0b4668"/>
+    </linearGradient>
+    <linearGradient id="tower" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f7efe1"/>
+      <stop offset="100%" stop-color="#cbbba0"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#sky)"/>
+  <circle cx="92" cy="34" r="14" fill="#fff2ba" opacity="0.95"/>
+  <path d="M22 86 Q44 58 64 58 Q84 58 106 86 Z" fill="#4fa85a"/>
+  <path d="M18 86 Q64 78 110 86 L128 96 L128 128 L0 128 L0 96 Z" fill="url(#sea)"/>
+  <path d="M0 98 Q22 91 44 98 T88 98 T128 98" fill="none" stroke="#e8fbff" stroke-width="4" opacity="0.85"/>
+  <path d="M10 112 Q32 106 54 112 T98 112 T128 112" fill="none" stroke="#9ce8f5" stroke-width="3" opacity="0.55"/>
+  <polygon points="52,78 76,78 71,36 57,36" fill="url(#tower)"/>
+  <rect x="54" y="54" width="20" height="8" fill="#d14b3e"/>
+  <rect x="56" y="31" width="16" height="6" rx="2" fill="#2c3e50"/>
+  <rect x="58" y="21" width="12" height="10" fill="#ffd463"/>
+  <polygon points="54,22 74,22 64,10" fill="#d14b3e"/>
+  <polygon points="70,24 118,12 118,34 70,29" fill="#ffe98a" opacity="0.45"/>
+</svg>
