@@ -1,38 +1,391 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
-  <title>Nityant Singhal</title>
-  <meta http-equiv="refresh" content="0;url=https://github.com/Nityant-Singhal" />
+  <meta name="description" content="Nityant Singhal — Playable gallery of 9 original browser games, 3D physics engines, and calm web tools. Zero paywalls, zero downloads." />
+  <meta name="theme-color" content="#040713" />
+  <title>Nityant Singhal — Observatory Arcade</title>
   <style>
+    :root {
+      --bg: #040713;
+      --bg-2: #0a132c;
+      --card: rgba(12, 22, 48, 0.72);
+      --border: rgba(147, 197, 253, 0.18);
+      --border-hi: rgba(125, 211, 252, 0.52);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #7dd3fc;
+      --mint: #6ee7b7;
+      --gold: #fde68a;
+      --indigo: #a5b4fc;
+      --font: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #0b1220;
-      color: #f8fafc;
-      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: radial-gradient(ellipse at 70% 0%, #13224a 0%, #070d20 48%, #040713 100%);
+      color: var(--text);
+      font-family: var(--font);
+      overflow-x: hidden;
+      line-height: 1.5;
     }
-    a { color: #38bdf8; text-decoration: none; font-weight: 600; }
-    a:hover { text-decoration: underline; }
+    #sky { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+    .wrap { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
+
+    /* Top Nav */
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 40px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.14em; font-size: 13px; text-transform: uppercase; color: var(--text); text-decoration: none; }
+    .star-mark { width: 18px; height: 18px; color: var(--cyan); }
+    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .nav-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px;
+      border: 1px solid var(--border); background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(10px);
+      color: var(--text); font-size: 12px; font-weight: 700; text-decoration: none; transition: all 0.18s ease;
+    }
+    .nav-pill:hover { border-color: var(--border-hi); transform: translateY(-1px); color: var(--cyan); }
+
+    /* Hero */
+    .hero { text-align: center; padding: 18px 0 36px; }
+    .eyebrow { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.24em; color: var(--gold); text-transform: uppercase; margin-bottom: 12px; opacity: 0.92; }
+    h1 {
+      font-size: clamp(38px, 6.8vw, 68px); font-weight: 900; letter-spacing: 0.02em; line-height: 1.02;
+      background: linear-gradient(95deg, #f8fafc 0%, #bae6fd 45%, #c7d2fe 78%, #fde68a 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p { max-width: 650px; margin: 14px auto 24px; color: #cbd5e1; font-size: clamp(15px, 2vw, 18px); }
+    .stats-row { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .chip {
+      padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      border: 1px solid var(--border); background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(10px);
+    }
+    .chip strong { color: var(--cyan); margin-right: 4px; }
+    .chip.mint strong { color: var(--mint); }
+    .chip.gold strong { color: var(--gold); }
+    .chip.indigo strong { color: var(--indigo); }
+
+    /* Controls */
+    .controls {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      margin: 26px 0 24px; padding: 12px 14px; border-radius: 16px;
+      border: 1px solid var(--border); background: rgba(8, 16, 36, 0.66); backdrop-filter: blur(14px);
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 7px; }
+    .fbtn {
+      appearance: none; cursor: pointer; padding: 7px 14px; border-radius: 999px;
+      border: 1px solid transparent; background: rgba(255,255,255,0.05); color: #cbd5e1;
+      font-size: 12px; font-weight: 700; transition: all 0.16s ease;
+    }
+    .fbtn:hover { background: rgba(255,255,255,0.11); color: #fff; }
+    .fbtn.active { background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff; border-color: rgba(255,255,255,0.35); }
+    .search-box { position: relative; min-width: 220px; flex: 0 1 260px; }
+    .search-box input {
+      width: 100%; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: rgba(4, 9, 22, 0.78); color: var(--text); font-size: 13px; outline: none;
+    }
+    .search-box input:focus { border-color: var(--cyan); }
+    .search-box input::placeholder { color: #64748b; }
+
+    /* Cards Grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; }
     .card {
-      text-align: center;
-      padding: 2rem 2.5rem;
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 16px;
-      background: rgba(15, 23, 42, 0.85);
+      display: flex; flex-direction: column; border-radius: 18px; overflow: hidden;
+      background: var(--card); border: 1px solid var(--border); backdrop-filter: blur(12px);
+      transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.2s ease, box-shadow 0.22s ease;
     }
-    h1 { font-size: 1.5rem; margin-bottom: 0.5rem; letter-spacing: 0.04em; }
-    p { color: #94a3b8; font-size: 0.95rem; }
+    .card:hover { transform: translateY(-5px); border-color: var(--border-hi); box-shadow: 0 20px 44px rgba(0,0,0,0.52), 0 0 28px rgba(56, 189, 248, 0.14); }
+    .thumb-wrap { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #070d20; display: block; }
+    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+    .card:hover .thumb-wrap img { transform: scale(1.04); }
+    .badge-top {
+      position: absolute; top: 11px; left: 11px; padding: 4px 10px; border-radius: 999px;
+      font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      background: rgba(4, 7, 19, 0.84); border: 1px solid rgba(125, 211, 252, 0.45); color: var(--cyan); backdrop-filter: blur(6px);
+    }
+    .badge-top.new { border-color: rgba(253, 230, 138, 0.65); color: var(--gold); }
+    .badge-top.calm { border-color: rgba(110, 231, 183, 0.6); color: var(--mint); }
+    .card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .card-title { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; color: #f8fafc; }
+    .card-sub { font-size: 12px; font-weight: 600; color: var(--cyan); font-family: var(--mono); }
+    .card-desc { font-size: 13.5px; color: #cbd5e1; line-height: 1.5; flex: 1; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 6px;
+      background: rgba(255,255,255,0.06); color: #94a3b8; border: 1px solid rgba(255,255,255,0.08);
+    }
+    .actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 4px; }
+    .play-btn, .src-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 14px; border-radius: 11px; font-size: 13px; font-weight: 800; text-decoration: none; transition: all 0.15s ease;
+    }
+    .play-btn { background: linear-gradient(135deg, #38bdf8, #6366f1); color: #050814; }
+    .play-btn.emerald { background: linear-gradient(135deg, #6ee7b7, #10b981); color: #04130d; }
+    .play-btn.gold { background: linear-gradient(135deg, #fde68a, #f97316); color: #160900; }
+    .play-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .src-btn { background: rgba(255,255,255,0.07); color: #e2e8f0; border: 1px solid var(--border); padding: 10px 14px; }
+    .src-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    .empty { display: none; text-align: center; padding: 48px 20px; color: var(--muted); font-size: 15px; }
+    footer {
+      margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      font-size: 12.5px; color: var(--muted);
+    }
+    footer a { color: var(--cyan); text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+    @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } .wrap { padding: 18px 14px 48px; } }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Nityant Singhal</h1>
-    <p>Redirecting to <a href="https://github.com/Nityant-Singhal">github.com/Nityant-Singhal</a>…</p>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="https://github.com/Nityant-Singhal">
+        <svg class="star-mark" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1 Q13.8 10.2 23 12 Q13.8 13.8 12 23 Q10.2 13.8 1 12 Q10.2 10.2 12 1 Z"/></svg>
+        <span>Nityant Singhal</span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-pill" href="https://github.com/Nityant-Singhal">GitHub Profile</a>
+        <a class="nav-pill" href="https://www.instagram.com/nityant.singhal/">Instagram</a>
+        <a class="nav-pill" href="mailto:nityant1234.singhalabcd@gmail.com">Email</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">Observatory Arcade · Clear Skies · Instant Play</div>
+      <h1>Nityant Singhal</h1>
+      <p>Original browser games, rigid-body physics engines, and calm web tools — built for tight feel, zero paywalls, and instant play on laptop &amp; mobile.</p>
+      <div class="stats-row">
+        <div class="chip"><strong>9</strong>Live Web Apps</div>
+        <div class="chip mint"><strong>11</strong>Public Repos</div>
+        <div class="chip indigo"><strong>5</strong>Offline Game PWAs</div>
+        <div class="chip gold"><strong>0</strong>Paywalls or Trackers</div>
+      </div>
+    </section>
+
+    <div class="controls">
+      <div class="filters" id="filters">
+        <button class="fbtn active" data-cat="all">All (9)</button>
+        <button class="fbtn" data-cat="3d">3D Action</button>
+        <button class="fbtn" data-cat="racing">Racing &amp; Physics</button>
+        <button class="fbtn" data-cat="arcade">Strategy &amp; Arcade</button>
+        <button class="fbtn" data-cat="calm">Calm Tools</button>
+      </div>
+      <div class="search-box">
+        <input id="search" type="search" placeholder="Search apps or tech... ( / )" aria-label="Search apps" />
+      </div>
+    </div>
+
+    <main class="grid" id="grid"></main>
+    <div class="empty" id="empty">No matching projects — try clearing the search filter.</div>
+
+    <footer>
+      <span>© 2026 Nityant Singhal · Clear skies &amp; curious builds</span>
+      <span><a href="https://github.com/Nityant-Singhal">github.com/Nityant-Singhal</a> · All 11 public repositories</span>
+    </footer>
   </div>
+
+  <script>
+    const APPS = [
+      {
+        title: "Bash Blitz 3D",
+        sub: "3D Night-Stadium T20 Cricket",
+        cat: "3d",
+        badge: "NEW LAUNCH",
+        badgeCls: "new",
+        btnCls: "gold",
+        cta: "▶ Play Live",
+        desc: "Night T20 cricket with on-screen Loft & Loft Lock, 5 shot styles, curved bowling swing/seam controls, live jumbotron, animated umpire & Hawk-Eye DRS.",
+        img: "assets/bash-blitz.png",
+        live: "https://nityant-singhal.github.io/bash-blitz-3d/",
+        repo: "https://github.com/Nityant-Singhal/bash-blitz-3d",
+        tags: ["Three.js", "Web Audio", "Cricket", "3D"]
+      },
+      {
+        title: "Drishti",
+        sub: "Calm Eye-Care Sanctuary",
+        cat: "calm",
+        badge: "WELLNESS",
+        badgeCls: "calm",
+        btnCls: "emerald",
+        cta: "▶ Open App",
+        desc: "Zero-dependency 90-second guided eye breaks with 7 restorative exercises, 4 routines, custom flows, Chimes/Voice/Visual cues, auto-pause & 12-week heatmap.",
+        img: "assets/drishti.png",
+        live: "https://nityant-singhal.github.io/drishti/",
+        repo: "https://github.com/Nityant-Singhal/drishti",
+        tags: ["JavaScript", "Web Audio", "Zero-Dep"]
+      },
+      {
+        title: "Crazy Beach Ride",
+        sub: "3D Off-Road Kart Combat PWA",
+        cat: "racing",
+        badge: "3D PWA",
+        btnCls: "gold",
+        cta: "▶ Play Live",
+        desc: "Spline-physics kart combat racer with 12 customizable vehicles, 8 drivers, 27 powerups, 8-card deck builder, 4 themed circuits & GLSL shaders.",
+        img: "assets/crazy-beach-ride.png",
+        live: "https://nityant-singhal.github.io/crazy-beach-ride/",
+        repo: "https://github.com/Nityant-Singhal/crazy-beach-ride",
+        tags: ["TypeScript", "Three.js", "GLSL", "PWA"]
+      },
+      {
+        title: "Citadel Tide",
+        sub: "3D Island Tower Defense PWA",
+        cat: "3d",
+        badge: "3D PWA",
+        btnCls: "",
+        cta: "▶ Play Live",
+        desc: "Sunlit Mediterranean tower defense powered by custom GLSL ocean & sky shaders: 6 branching Tier-3 towers, 3 islands, 9 enemies, 3 bosses & Endless mode.",
+        img: "assets/citadel-tide.png",
+        live: "https://nityant-singhal.github.io/citadel-tide/",
+        repo: "https://github.com/Nityant-Singhal/citadel-tide",
+        tags: ["TypeScript", "Three.js", "GLSL", "PWA"]
+      },
+      {
+        title: "Starfall Vanguard",
+        sub: "2D Orbital Roguelite PWA",
+        cat: "arcade",
+        badge: "UNDER 50 KB",
+        btnCls: "",
+        cta: "▶ Play Live",
+        desc: "Fixed 60 Hz orbital arena bullet-heaven with 6 pilots, 8 weapons & 4 evolutions, 3 biomes, multi-phase bosses & permanent Hangar upgrades.",
+        img: "assets/starfall-vanguard.png",
+        live: "https://nityant-singhal.github.io/starfall-vanguard/",
+        repo: "https://github.com/Nityant-Singhal/starfall-vanguard",
+        tags: ["TypeScript", "Canvas 2D", "60 Hz", "PWA"]
+      },
+      {
+        title: "Climb Canyon Apex",
+        sub: "2D Box2D Physics Climber PWA",
+        cat: "racing",
+        badge: "PHYSICS PWA",
+        btnCls: "gold",
+        cta: "▶ Play Live",
+        desc: "Rigid-body off-road climber built with planck (Box2D): 14 vehicles, 19 tuning parts, Cup series, ghost replays & a non-repeating 12-zone endless world.",
+        img: "assets/climb-canyon.png",
+        live: "https://nityant-singhal.github.io/climb-canyon-apex/",
+        repo: "https://github.com/Nityant-Singhal/climb-canyon-apex",
+        tags: ["TypeScript", "Box2D", "PWA"]
+      },
+      {
+        title: "Apex Overdrive",
+        sub: "3D Hypercar Racing PWA",
+        cat: "racing",
+        badge: "UNDER 1 MB",
+        btnCls: "",
+        cta: "▶ Play Live",
+        desc: "Cross-platform hypercar racer with 12 cars, 6 global circuits (12 layouts), 4-tier Shockwave nitro, dual TouchDrive/Manual controls & GLSL shaders.",
+        img: "assets/apex-overdrive.png",
+        live: "https://nityant-singhal.github.io/apex-overdrive/",
+        repo: "https://github.com/Nityant-Singhal/apex-overdrive",
+        tags: ["TypeScript", "Three.js", "GLSL", "PWA"]
+      },
+      {
+        title: "PocketPlay",
+        sub: "8-Game Browser Arcade Hub",
+        cat: "arcade",
+        badge: "8 GAMES",
+        btnCls: "emerald",
+        cta: "▶ Open Hub",
+        desc: "Zero-build collection featuring Mob Rush, Iron Gambit Chess, Crown Clash Ludo, Empire Rush, Venom Ascent, Gravity Drop, Dune Sprint & Neon Grid.",
+        img: "assets/pocketplay.png",
+        live: "https://nityant-singhal.github.io/pocketplay/",
+        repo: "https://github.com/Nityant-Singhal/pocketplay",
+        tags: ["HTML5", "JavaScript", "Zero-Build"]
+      },
+      {
+        title: "Mob Rules 3D",
+        sub: "Single-File 3D Urban .io Game",
+        cat: "3d",
+        badge: "40 TEAMS",
+        btnCls: "gold",
+        cta: "▶ Play Live",
+        desc: "Fast 3D crowd-battle game in Ember District with Three.js InstancedMesh GPU instancing, 10 species, 44 colors, 54 challenges & synthesized Web Audio.",
+        img: "assets/mob-rules.png",
+        live: "https://nityant-singhal.github.io/mob-rules-3d/",
+        repo: "https://github.com/Nityant-Singhal/mob-rules-3d",
+        tags: ["Three.js", "InstancedMesh", "Single-File"]
+      }
+    ];
+
+    const grid = document.getElementById('grid');
+    const empty = document.getElementById('empty');
+    const search = document.getElementById('search');
+    let cat = 'all';
+
+    function render() {
+      const q = search.value.trim().toLowerCase();
+      const shown = APPS.filter(a => {
+        if (cat !== 'all' && a.cat !== cat) return false;
+        if (!q) return true;
+        return [a.title, a.sub, a.desc, ...a.tags].join(' ').toLowerCase().includes(q);
+      });
+      grid.innerHTML = shown.map(a => `
+        <article class="card">
+          <a class="thumb-wrap" href="${a.live}" target="_blank" rel="noopener">
+            <img src="${a.img}" alt="${a.title}" loading="lazy" />
+            <span class="badge-top ${a.badgeCls || ''}">${a.badge}</span>
+          </a>
+          <div class="card-body">
+            <div>
+              <div class="card-title">${a.title}</div>
+              <div class="card-sub">${a.sub}</div>
+            </div>
+            <p class="card-desc">${a.desc}</p>
+            <div class="tags">${a.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+            <div class="actions">
+              <a class="play-btn ${a.btnCls || ''}" href="${a.live}" target="_blank" rel="noopener">${a.cta}</a>
+              <a class="src-btn" href="${a.repo}" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+      empty.style.display = shown.length ? 'none' : 'block';
+    }
+
+    document.getElementById('filters').addEventListener('click', e => {
+      const btn = e.target.closest('.fbtn');
+      if (!btn) return;
+      cat = btn.dataset.cat;
+      document.querySelectorAll('.fbtn').forEach(b => b.classList.toggle('active', b === btn));
+      render();
+    });
+    search.addEventListener('input', render);
+    window.addEventListener('keydown', e => {
+      if (e.key === '/' && document.activeElement !== search) { e.preventDefault(); search.focus(); }
+    });
+    render();
+
+    // Calm twinkling starfield canvas
+    const cv = document.getElementById('sky');
+    const ctx = cv.getContext('2d');
+    let W = 0, H = 0, stars = [];
+    function resize() {
+      W = cv.width = window.innerWidth;
+      H = cv.height = window.innerHeight;
+      const n = Math.min(180, Math.round((W * H) / 9000));
+      stars = Array.from({ length: n }, () => ({
+        x: Math.random() * W, y: Math.random() * H,
+        r: Math.random() < 0.78 ? 0.6 + Math.random() * 0.7 : 1.3 + Math.random() * 0.9,
+        a: 0.2 + Math.random() * 0.7, sp: 0.4 + Math.random() * 1.4, ph: Math.random() * 6.28,
+        c: Math.random() < 0.2 ? '#bae6fd' : Math.random() < 0.14 ? '#fde68a' : '#f8fafc'
+      }));
+    }
+    window.addEventListener('resize', resize); resize();
+    function tick(t) {
+      ctx.clearRect(0, 0, W, H);
+      for (const s of stars) {
+        const op = s.a * (0.65 + 0.35 * Math.sin(t * 0.0012 * s.sp + s.ph));
+        ctx.globalAlpha = op;
+        ctx.fillStyle = s.c;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  </script>
 </body>
 </html>
